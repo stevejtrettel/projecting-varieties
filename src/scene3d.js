@@ -5,7 +5,7 @@ import shadingGLSL     from './shaders/shading.glsl?raw';
 import raymarchingGLSL from './shaders/raymarching.glsl?raw';
 import scaffold3dGLSL  from './shaders/scaffold3d.glsl?raw';
 
-export function launchScene3D(projectShader, config = {}, uniforms = {}) {
+export function launchScene3D(projectShader, config = {}, uniforms = {}, opts = {}) {
   const defines = Object.entries({
     BOX_SIZE: '3.0',
     CAM_DIST: '6.0',
@@ -16,7 +16,7 @@ export function launchScene3D(projectShader, config = {}, uniforms = {}) {
 
   const shader = defines + cameraGLSL + shadingGLSL + raymarchingGLSL + projectShader + scaffold3dGLSL;
 
-  const engine = createEngine(document.body, shader, uniforms);
+  const engine = createEngine(document.body, shader, uniforms, opts);
   engine.setContinuous(true);
   engine.start();
   return engine;

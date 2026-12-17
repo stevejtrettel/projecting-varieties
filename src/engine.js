@@ -65,7 +65,7 @@ function linkProgram(gl, vs, fs) {
   return p;
 }
 
-export function createEngine(container, fragmentBody, uniforms = {}) {
+export function createEngine(container, fragmentBody, uniforms = {}, opts = {}) {
   const canvas = document.createElement('canvas');
   container.appendChild(canvas);
   canvas.style.display = 'block';
@@ -129,10 +129,12 @@ export function createEngine(container, fragmentBody, uniforms = {}) {
   canvas.addEventListener('mouseup', () => { mouseDown = false; requestRender(); });
 
   // Resize
+  const maxRes = opts.maxResolution || Infinity;
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.round(canvas.clientWidth * dpr);
-    const h = Math.round(canvas.clientHeight * dpr);
+    const scale = Math.min(dpr, maxRes / Math.max(canvas.clientWidth, canvas.clientHeight));
+    const w = Math.round(canvas.clientWidth * scale);
+    const h = Math.round(canvas.clientHeight * scale);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
